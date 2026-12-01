@@ -290,39 +290,28 @@ const Header = () => {
             }
         };
 
-    const handleSingleNotificationClick =
-        async (notification) => {
-            if (
-                Number(
-                    notification.is_read
-                ) === 0
-            ) {
-                await markAsRead(
-                    notification.id
-                );
-            }
+    const handleSingleNotificationClick = async (notification) => {
+    console.log("TEACHER NOTIFICATION:", notification);
+    
+    if (Number(notification.is_read) === 0) {
+        await markAsRead(notification.id);
+    }
 
-            setShowNotifications(false);
-            setShowMobileMenu(false);
+    setShowNotifications(false);
+    setShowMobileMenu(false);
 
-            if (notification.link) {
-                navigate(
-                    notification.link
-                );
-                return;
-            }
+    if (notification.link) {
+        navigate(notification.link);
+        return;
+    }
 
-            if (
-                notification.type ===
-                'contact_message' ||
-                notification.type ===
-                'contact'
-            ) {
-                navigate(
-                    '/admin/contact-messages'
-                );
-            }
-        };
+    if (
+        notification.type === 'contact_message' ||
+        notification.type === 'contact'
+    ) {
+        navigate('/admin/contact-messages');
+    }
+};
 
     useEffect(() => {
         if (isAdmin || isTeacher) {

@@ -210,33 +210,34 @@ try {
             " enrolled in your course: " .
             $course['title'];
 
-        $stmt = $pdo->prepare("
-            INSERT INTO notifications
-            (
-                user_id,
-                title,
-                message,
-                type,
-                is_read,
-                link,
-                created_at
-            )
-            VALUES (
-                ?,
-                ?,
-                ?,
-                'enrollment',
-                0,
-                NULL,
-                NOW()
-            )
-        ");
+       $stmt = $pdo->prepare("
+    INSERT INTO notifications
+    (
+        user_id,
+        title,
+        message,
+        type,
+        is_read,
+        link,
+        created_at
+    )
+    VALUES (
+        ?,
+        ?,
+        ?,
+        'enrollment',
+        0,
+        ?,
+        NOW()
+    )
+");
 
-        $stmt->execute([
-            $course['teacher_id'],
-            $notificationTitle,
-            $notificationMessage
-        ]);
+$stmt->execute([
+    $course['teacher_id'],
+    $notificationTitle,
+    $notificationMessage,
+    '/teacher/dashboard'
+]);
 
 
         // ==========================================

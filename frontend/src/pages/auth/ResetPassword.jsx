@@ -80,8 +80,7 @@ const ResetPassword = () => {
                                             onChange={(e) => setNewPassword(e.target.value)}
                                             autoComplete="new-password"
                                             minLength={8}
-                                            required
-                                        />
+                                            required/>
                                     </div>
 
                                     <div className="mb-3">

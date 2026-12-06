@@ -58,6 +58,7 @@ const Home = () => {
     const [error, setError] = useState('');
     const [showCategoryMenu, setShowCategoryMenu] = useState(false);
     const [showOfferBar, setShowOfferBar] = useState(true);
+    const [showVideo, setShowVideo] = useState(false);
 
     const courseSliderRef = useRef(null);
     const reviewSliderRef = useRef(null);
@@ -1233,18 +1234,10 @@ const Home = () => {
                 {hoveredCourse ===
                     hoverKey && (
                         <div
-                            className={`home-course-hover-card ${shouldOpenLeft
-                                ? 'open-left'
-                                : ''
+                            className={`home-course-hover-card ${shouldOpenLeft ? 'open-left' : ''
                                 }`}
-                            onMouseEnter={() =>
-                                setHoveredCourse(
-                                    hoverKey
-                                )
-                            }
-                            onMouseLeave={() =>
-                                setHoveredCourse(null)
-                            }
+                            onMouseEnter={() => setHoveredCourse(hoverKey)}
+                            onMouseLeave={() => setHoveredCourse(hoverKey)}
                         >
                             <div className="home-course-hover-arrow"></div>
 
@@ -1905,11 +1898,17 @@ const Home = () => {
                                 <button
                                     type="button"
                                     className="lms-main-hero-video"
+                                    onClick={() =>
+                                        window.open(
+                                            'https://youtu.be/Ut4RpySLM6Y',
+                                            '_blank',
+                                            'noopener,noreferrer'
+                                        )
+                                    }
                                 >
                                     <FaPlay size={11} />
                                     Watch Video
-                                </button>
-                            </div>
+                                </button>                </div>
 
                             <div className="lms-main-hero-benefits">
                                 <div className="lms-main-hero-benefit">
@@ -2326,6 +2325,7 @@ const Home = () => {
                     </div>
                 </section>
             </main>
+
 
             <Footer />
         </div>

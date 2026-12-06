@@ -1,0 +1,285 @@
+
+.announcement-page {
+    padding: 24px;
+    min-height: 100%;
+    background: #f8f9fc;
+
+    .announcement-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+
+        h2 {
+            font-size: 25px;
+            font-weight: 700;
+            color: #222;
+            margin: 0 0 7px;
+        }
+
+        p {
+            color: #777;
+            margin: 0;
+            font-size: 14px;
+        }
+    }
+
+    .announcement-count {
+        background: #e9edff;
+        color: #4356c5;
+        padding: 9px 15px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .announcement-form-card,
+    .announcement-card,
+    .announcement-empty-card {
+        background: #fff;
+        border: 1px solid #e9eaf0;
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 20px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .announcement-form-card {
+        h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 22px;
+        }
+    }
+
+    .announcement-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 18px;
+        flex: 1;
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+            color: #333;
+            font-family: inherit;
+            box-sizing: border-box;
+
+            &:focus {
+                border-color: #5265d5;
+                box-shadow: 0 0 0 3px rgba(82, 101, 213, 0.1);
+            }
+        }
+
+        textarea {
+            resize: vertical;
+        }
+    }
+
+    .announcement-form-row {
+        display: flex;
+        gap: 18px;
+    }
+
+    .announcement-form-actions {
+        display: flex;
+        gap: 10px;
+
+        button {
+            border: none;
+            background: #5265d5;
+            color: #fff;
+            padding: 11px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+
+            &:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+        }
+
+        .announcement-cancel-btn {
+            background: #e9e9ed;
+            color: #444;
+        }
+    }
+
+    .announcement-list-section {
+        margin-top: 30px;
+
+        h3 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+    }
+
+    .announcement-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .announcement-card {
+        margin-bottom: 0;
+    }
+
+    .announcement-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+
+        h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #222;
+            margin: 0 0 7px;
+        }
+    }
+
+    .announcement-date {
+        color: #888;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .announcement-status {
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: capitalize;
+        white-space: nowrap;
+
+        &.published {
+            background: #e5f8ed;
+            color: #16834a;
+        }
+
+        &.draft {
+            background: #fff2d9;
+            color: #a76b08;
+        }
+    }
+
+    .announcement-message {
+        color: #555;
+        font-size: 14px;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 18px 0;
+    }
+
+    .announcement-card-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        border-top: 1px solid #eee;
+        padding-top: 14px;
+    }
+
+    .announcement-audience,
+    .announcement-author {
+        font-size: 12px;
+        color: #777;
+        text-transform: capitalize;
+    }
+
+    .announcement-actions {
+        display: flex;
+        gap: 8px;
+
+        button {
+            border: none;
+            padding: 7px 13px;
+            border-radius: 6px;
+            background: #e9edff;
+            color: #4356c5;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .announcement-delete-btn {
+            background: #ffe8e8;
+            color: #d33;
+        }
+    }
+
+    .announcement-empty,
+    .announcement-error {
+        padding: 20px;
+        text-align: center;
+        color: #777;
+        background: #fff;
+        border-radius: 10px;
+    }
+
+    .announcement-error {
+        color: #d33;
+    }
+
+    .announcement-empty-card {
+        text-align: center;
+        padding: 45px 20px;
+
+        h3 {
+            margin: 0 0 10px;
+            color: #333;
+        }
+
+        p {
+            color: #888;
+            margin: 0;
+            font-size: 14px;
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .announcement-page {
+        padding: 15px;
+
+        .announcement-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .announcement-form-row {
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .announcement-card-top {
+            flex-direction: column;
+        }
+
+        .announcement-form-card,
+        .announcement-card {
+            padding: 16px;
+        }
+    }
+}

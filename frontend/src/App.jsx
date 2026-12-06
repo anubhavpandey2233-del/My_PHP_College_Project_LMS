@@ -116,6 +116,16 @@ import PrivacyPolicy from './pages/support/PrivacyPolicy';
 import TermsConditions from './pages/support/TermsConditions';
 import ContactUs from './pages/support/ContactUs';
 
+// =====================================
+// Announcement
+// =====================================
+
+
+
+import StudentAnnouncements from './pages/announcements/StudentAnnouncements';
+import TeacherAnnouncements from './pages/announcements/TeacherAnnouncements';
+import AdminAnnouncements from './pages/announcements/AdminAnnouncements';
+
 
 function App() {
 
@@ -186,6 +196,34 @@ function App() {
               element={<CourseDetails />}
             />
 
+
+
+            <Route
+              path="/admin/announcements"
+              element={
+                <RoleProtectedRoute allowedRoles={['admin']}>
+                  <AdminAnnouncements />
+                </RoleProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/teacher/announcements"
+              element={
+                <RoleProtectedRoute allowedRoles={['teacher']}>
+                  <TeacherAnnouncements />
+                </RoleProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/student/announcements"
+              element={
+                <RoleProtectedRoute allowedRoles={['student']}>
+                  <StudentAnnouncements />
+                </RoleProtectedRoute>
+              }
+            />
 
             {/* =================================
                 ADMIN

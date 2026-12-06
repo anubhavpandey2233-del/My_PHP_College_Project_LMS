@@ -75,63 +75,48 @@ const Header = () => {
     const mobileNotificationRef =
         useRef(null);
 
-    const fetchNotifications = async () => {
-        if (!(isAdmin || isTeacher)) {
+   
+const fetchNotifications = async () => {
+    if (!(isAdmin || isTeacher || isStudent)) {
+        setNotifications([]);
+        setUnreadCount(0);
+        return;
+    }
+
+    setLoadingNotifications(true);
+
+    try {
+        const response = await api.get('/notifications/list.php');
+
+        if (response.data?.status) {
+            const notificationData = response.data?.data;
+
+            const notificationList = Array.isArray(notificationData)
+                ? notificationData
+                : Array.isArray(notificationData?.notifications)
+                    ? notificationData.notifications
+                    : [];
+
+            setNotifications(notificationList);
+
+            const unread = notificationList.filter(
+                (notification) => Number(notification.is_read) === 0
+            ).length;
+
+            setUnreadCount(unread);
+        } else {
             setNotifications([]);
             setUnreadCount(0);
-            return;
         }
+    } catch (error) {
+        console.error('Notification Error:', error);
+        setNotifications([]);
+        setUnreadCount(0);
+    } finally {
+        setLoadingNotifications(false);
+    }
+};
 
-        setLoadingNotifications(true);
-
-        try {
-            const response =
-                await api.get(
-                    '/notifications/list.php'
-                );
-
-            if (response.data?.status) {
-                const notificationData =
-                    response.data?.data;
-
-                const notificationList =
-                    Array.isArray(notificationData)
-                        ? notificationData
-                        : Array.isArray(
-                            notificationData?.notifications
-                        )
-                            ? notificationData.notifications
-                            : [];
-
-                setNotifications(
-                    notificationList
-                );
-
-                const unread =
-                    notificationList.filter(
-                        (notification) =>
-                            Number(
-                                notification.is_read
-                            ) === 0
-                    ).length;
-
-                setUnreadCount(unread);
-            } else {
-                setNotifications([]);
-                setUnreadCount(0);
-            }
-        } catch (error) {
-            console.error(
-                'Notification Error:',
-                error
-            );
-
-            setNotifications([]);
-            setUnreadCount(0);
-        } finally {
-            setLoadingNotifications(false);
-        }
-    };
 
     const handleSearch = () => {
         const value =
@@ -313,30 +298,30 @@ const Header = () => {
     }
 };
 
-    useEffect(() => {
-        if (isAdmin || isTeacher) {
-            fetchNotifications();
-        } else {
-            setNotifications([]);
-            setUnreadCount(0);
-            setShowNotifications(false);
-        }
-    }, [isAdmin, isTeacher]);
+    
+useEffect(() => {
+    if (isAdmin || isTeacher || isStudent) {
+        fetchNotifications();
+    } else {
+        setNotifications([]);
+        setUnreadCount(0);
+        setShowNotifications(false);
+    }
+}, [isAdmin, isTeacher, isStudent]);
 
-    useEffect(() => {
-        if (!(isAdmin || isTeacher)) {
-            return;
-        }
 
-        const interval =
-            setInterval(() => {
-                fetchNotifications();
-            }, 30000);
+   
+useEffect(() => {
+    if (!(isAdmin || isTeacher || isStudent)) {
+        return;
+    }
 
-        return () => {
-            clearInterval(interval);
-        };
-    }, [isAdmin, isTeacher]);
+    const interval = setInterval(() => {
+        fetchNotifications();
+    }, 30000);
+
+    return () => clearInterval(interval);
+}, [isAdmin, isTeacher, isStudent]);
 
     useEffect(() => {
         const handleClickOutside =
@@ -626,7 +611,7 @@ const Header = () => {
                             </button>
                         )}
 
-                        {(isAdmin || isTeacher) && (
+                      {(isAdmin || isTeacher || isStudent) && (
                             <div
                                 className="lms-notification-wrapper"
                                 ref={desktopNotificationRef}
@@ -1039,7 +1024,7 @@ const Header = () => {
                                     </button>
                                 )}
 
-                                {(isAdmin || isTeacher) && (
+                              {(isAdmin || isTeacher || isStudent) && (
                                     <div
                                         className="lms-mobile-notification-section"
                                         ref={mobileNotificationRef}

@@ -10,7 +10,7 @@ require_once __DIR__ . '/../../middleware/auth.php';
 // AUTHENTICATION
 // ==========================================
 
-$user = authenticate($pdo, ['admin', 'teacher']);
+$user = authenticate($pdo, ['admin', 'teacher', 'student']);
 
 
 // ==========================================

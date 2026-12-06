@@ -125,6 +125,7 @@ import ContactUs from './pages/support/ContactUs';
 import StudentAnnouncements from './pages/announcements/StudentAnnouncements';
 import TeacherAnnouncements from './pages/announcements/TeacherAnnouncements';
 import AdminAnnouncements from './pages/announcements/AdminAnnouncements';
+import Certificates from './pages/student/Certificates';
 
 
 function App() {
@@ -488,6 +489,15 @@ function App() {
                 </RoleProtectedRoute>
               }
             />
+
+<Route
+  path="/student/certificates"
+  element={
+    <RoleProtectedRoute allowedRoles={['student']}>
+      <Certificates />
+    </RoleProtectedRoute>
+  }
+/>
 
             <Route
               path="/student/my-courses"
